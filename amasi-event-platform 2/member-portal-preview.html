@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMASI Member Portal - Preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0F766E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    .gradient-text { background: linear-gradient(135deg, #0F766E, #14B8A6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px rgba(15, 118, 110, 0.3); } 50% { box-shadow: 0 0 40px rgba(15, 118, 110, 0.5); } }
+    .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    .qr-container { background: linear-gradient(135deg, #f0fdfa, #ccfbf1); }
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-6">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-teal-500 flex items-center justify-center shadow-lg">
+          <span class="text-white font-bold text-xl">A</span>
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold">AMASI Member Self-Service Portal</h1>
+          <p class="text-slate-400 text-sm">Reduces manual work by 80%!</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm font-medium">OTP Login</span>
+        <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm font-medium">QR Badge</span>
+        <span class="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-sm font-medium">Certificates</span>
+        <span class="px-3 py-1 bg-amber-500/20 text-amber-400 rounded-full text-sm font-medium">Dispatch Tracking</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-8">
+    
+    <!-- Feature Overview -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">OTP Login</h3>
+        <p class="text-slate-500 text-sm">No passwords needed. Login with mobile/email OTP for secure, instant access.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">QR Badge</h3>
+        <p class="text-slate-500 text-sm">Show QR on phone at counter. Staff scans → Auto check-in → Badge prints instantly.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">Certificates</h3>
+        <p class="text-slate-500 text-sm">Download all certificates, verify authenticity, and share directly to LinkedIn.</p>
+      </div>
+    </div>
+
+    <!-- Portal Screens Preview -->
+    <h2 class="text-2xl font-bold text-slate-900 mb-6">Portal Screens</h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      
+      <!-- OTP Login Screen -->
+      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-3xl p-8 relative overflow-hidden">
+        <div class="absolute top-0 left-1/4 w-48 h-48 bg-primary/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-48 h-48 bg-teal-500/20 rounded-full blur-3xl"></div>
+        
+        <div class="relative z-10">
+          <div class="text-center mb-6">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-teal-500 shadow-2xl mb-3">
+              <span class="text-white font-bold text-xl">A</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Welcome to AMASI</h3>
+            <p class="text-slate-400 text-sm">Member Self-Service Portal</p>
+          </div>
+          
+          <div class="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20">
+            <h4 class="text-lg font-semibold text-white mb-4 text-center">Sign In</h4>
+            <p class="text-slate-400 text-sm text-center mb-4">Choose how you'd like to receive your OTP</p>
+            
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 p-3 bg-white/5 border border-white/10 rounded-xl">
+                <div class="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
+                  <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <p class="font-medium text-white text-sm">Mobile Number</p>
+                  <p class="text-xs text-slate-400">Get OTP on registered mobile</p>
+                </div>
+                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </div>
+              <div class="flex items-center gap-3 p-3 bg-white/5 border border-white/10 rounded-xl">
+                <div class="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
+                  <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <p class="font-medium text-white text-sm">Email Address</p>
+                  <p class="text-xs text-slate-400">Get OTP on registered email</p>
+                </div>
+                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </div>
+            </div>
+            
+            <div class="flex items-center gap-2 justify-center mt-4 text-xs text-slate-400">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+              </svg>
+              <span>Secure passwordless login</span>
+            </div>
+          </div>
+        </div>
+        <p class="text-center text-xs text-primary mt-4 font-medium">OTP Login Screen</p>
+      </div>
+
+      <!-- Member Dashboard -->
+      <div class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-200">
+        <div class="bg-gradient-to-r from-primary to-teal-500 p-6 text-white">
+          <p class="text-primary-foreground/80 text-sm">Welcome back,</p>
+          <h3 class="text-2xl font-bold mt-1">Dr. Surabhi Matta</h3>
+          <p class="text-primary-foreground/80 text-sm mt-1">AMASI #16131</p>
+        </div>
+        
+        <div class="p-4 -mt-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-100">
+              <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-2">
+                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
+                </svg>
+              </div>
+              <h4 class="font-semibold text-slate-900 text-sm">Show Badge</h4>
+              <p class="text-xs text-slate-500">QR for check-in</p>
+              <span class="inline-block mt-2 px-2 py-0.5 bg-red-500 text-white text-xs rounded-full">Ready</span>
+            </div>
+            <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-100">
+              <div class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center mb-2">
+                <svg class="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                </svg>
+              </div>
+              <h4 class="font-semibold text-slate-900 text-sm">Certificates</h4>
+              <p class="text-xs text-slate-500">Download & share</p>
+              <span class="inline-block mt-2 px-2 py-0.5 bg-purple-500 text-white text-xs rounded-full">1</span>
+            </div>
+            <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-100">
+              <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center mb-2">
+                <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path>
+                </svg>
+              </div>
+              <h4 class="font-semibold text-slate-900 text-sm">Track Dispatch</h4>
+              <p class="text-xs text-slate-500">Delivery status</p>
+            </div>
+            <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-100">
+              <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center mb-2">
+                <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              <h4 class="font-semibold text-slate-900 text-sm">My Events</h4>
+              <p class="text-xs text-slate-500">Registrations</p>
+            </div>
+          </div>
+        </div>
+        <p class="text-center text-xs text-primary pb-4 font-medium">Member Dashboard</p>
+      </div>
+
+      <!-- QR Badge Screen -->
+      <div class="bg-white rounded-3xl overflow-hidden border border-slate-200">
+        <div class="bg-gradient-to-r from-primary to-teal-500 p-4 text-white text-center">
+          <p class="text-sm text-white/80">CONFERENCE</p>
+          <h3 class="text-xl font-bold">AMASICON 2026</h3>
+          <p class="text-white/80 text-sm">Science City, Kolkata</p>
+        </div>
+        
+        <div class="p-6 text-center">
+          <!-- QR Code -->
+          <div class="inline-block qr-container p-6 rounded-2xl pulse-glow">
+            <svg class="w-48 h-48" viewBox="0 0 200 200">
+              <rect fill="#0F766E" x="20" y="20" width="30" height="30"/>
+              <rect fill="#0F766E" x="60" y="20" width="10" height="10"/>
+              <rect fill="#0F766E" x="80" y="20" width="10" height="10"/>
+              <rect fill="#0F766E" x="100" y="20" width="10" height="10"/>
+              <rect fill="#0F766E" x="150" y="20" width="30" height="30"/>
+              <rect fill="#0F766E" x="20" y="60" width="10" height="10"/>
+              <rect fill="#0F766E" x="70" y="60" width="10" height="10"/>
+              <rect fill="#0F766E" x="90" y="60" width="20" height="10"/>
+              <rect fill="#0F766E" x="130" y="60" width="10" height="10"/>
+              <rect fill="#0F766E" x="170" y="60" width="10" height="10"/>
+              <rect fill="#0F766E" x="20" y="80" width="10" height="10"/>
+              <rect fill="#0F766E" x="50" y="80" width="10" height="10"/>
+              <rect fill="#0F766E" x="80" y="80" width="30" height="10"/>
+              <rect fill="#0F766E" x="120" y="80" width="10" height="10"/>
+              <rect fill="#0F766E" x="150" y="80" width="10" height="10"/>
+              <rect fill="#0F766E" x="20" y="100" width="30" height="10"/>
+              <rect fill="#0F766E" x="60" y="100" width="10" height="10"/>
+              <rect fill="#0F766E" x="90" y="100" width="10" height="10"/>
+              <rect fill="#0F766E" x="110" y="100" width="30" height="10"/>
+              <rect fill="#0F766E" x="150" y="100" width="30" height="10"/>
+              <rect fill="#0F766E" x="20" y="120" width="10" height="10"/>
+              <rect fill="#0F766E" x="40" y="120" width="10" height="10"/>
+              <rect fill="#0F766E" x="70" y="120" width="20" height="10"/>
+              <rect fill="#0F766E" x="100" y="120" width="10" height="10"/>
+              <rect fill="#0F766E" x="130" y="120" width="10" height="10"/>
+              <rect fill="#0F766E" x="160" y="120" width="20" height="10"/>
+              <rect fill="#0F766E" x="20" y="150" width="30" height="30"/>
+              <rect fill="#0F766E" x="60" y="150" width="10" height="10"/>
+              <rect fill="#0F766E" x="80" y="150" width="20" height="10"/>
+              <rect fill="#0F766E" x="110" y="150" width="10" height="10"/>
+              <rect fill="#0F766E" x="140" y="150" width="10" height="10"/>
+              <rect fill="#0F766E" x="160" y="150" width="20" height="10"/>
+              <rect fill="#0F766E" x="70" y="170" width="10" height="10"/>
+              <rect fill="#0F766E" x="100" y="170" width="30" height="10"/>
+              <rect fill="#0F766E" x="150" y="170" width="30" height="10"/>
+            </svg>
+          </div>
+          
+          <div class="mt-4">
+            <p class="text-slate-500 text-sm">Registration Number</p>
+            <p class="text-2xl font-bold text-slate-900 font-mono">AMASICON26-1001</p>
+          </div>
+          
+          <div class="mt-4 bg-slate-50 rounded-xl p-3 inline-block">
+            <div class="flex items-center gap-4 text-sm">
+              <div class="text-left">
+                <p class="text-slate-500 text-xs">Name</p>
+                <p class="font-semibold text-slate-900">Dr. Surabhi Matta</p>
+              </div>
+              <div class="w-px h-8 bg-slate-200"></div>
+              <div class="text-left">
+                <p class="text-slate-500 text-xs">Ticket</p>
+                <p class="font-semibold text-slate-900">Full Access</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex gap-2 justify-center mt-4">
+            <span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-xs flex items-center gap-1">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+              </svg>
+              Light Mode
+            </span>
+            <span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-xs flex items-center gap-1">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+              </svg>
+              Fullscreen
+            </span>
+          </div>
+        </div>
+        <p class="text-center text-xs text-primary pb-4 font-medium">Show Badge Screen</p>
+      </div>
+
+      <!-- Staff Check-in Kiosk -->
+      <div class="bg-slate-900 rounded-3xl overflow-hidden">
+        <div class="bg-slate-800 border-b border-slate-700 p-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></div>
+            <span class="text-slate-400 text-sm">Kiosk Active</span>
+            <span class="text-white font-bold">AMASICON 2026</span>
+          </div>
+          <div class="flex items-center gap-3 bg-slate-700/50 rounded-lg px-3 py-2">
+            <div class="text-center">
+              <p class="text-lg font-bold text-emerald-400">45</p>
+              <p class="text-xs text-slate-400">Checked In</p>
+            </div>
+            <div class="w-px h-8 bg-slate-600"></div>
+            <div class="text-center">
+              <p class="text-lg font-bold text-white">183</p>
+              <p class="text-xs text-slate-400">Total</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="p-6">
+          <div class="bg-slate-800 rounded-2xl p-6 text-center">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/20 mb-4">
+              <svg class="w-10 h-10 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2">Ready to Scan</h3>
+            <p class="text-slate-400 text-sm mb-4">Ask attendee to show QR from <span class="text-primary">AMASI Member Portal</span></p>
+            
+            <div class="relative max-w-sm mx-auto">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+              <input type="text" placeholder="Search by name, AMASI #..." class="w-full pl-10 pr-4 py-3 bg-slate-700 border border-slate-600 rounded-xl text-white placeholder-slate-500 text-sm">
+            </div>
+          </div>
+          
+          <div class="mt-4 bg-primary/10 border border-primary/20 rounded-xl p-3 flex items-start gap-3">
+            <svg class="w-5 h-5 text-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
+            </svg>
+            <div>
+              <p class="font-medium text-primary text-sm">Member Self-Service</p>
+              <p class="text-slate-400 text-xs">Members access QR at my.amasi.org - reduces 80% manual work!</p>
+            </div>
+          </div>
+        </div>
+        <p class="text-center text-xs text-primary pb-4 font-medium">Staff Check-in Kiosk</p>
+      </div>
+    </div>
+
+    <!-- Check-in Flow Diagram -->
+    <div class="mt-12 bg-white rounded-3xl p-8 shadow-sm border border-slate-100">
+      <h2 class="text-2xl font-bold text-slate-900 mb-6 text-center">Member Check-in Flow</h2>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <div class="flex flex-col items-center text-center">
+          <div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-2">
+            <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <p class="font-semibold text-slate-900">Member</p>
+          <p class="text-xs text-slate-500">Shows QR on phone</p>
+        </div>
+        <svg class="w-8 h-8 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+        </svg>
+        <div class="flex flex-col items-center text-center">
+          <div class="w-16 h-16 rounded-2xl bg-blue-500/10 flex items-center justify-center mb-2">
+            <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <p class="font-semibold text-slate-900">Staff</p>
+          <p class="text-xs text-slate-500">Scans with tablet</p>
+        </div>
+        <svg class="w-8 h-8 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+        </svg>
+        <div class="flex flex-col items-center text-center">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-2">
+            <svg class="w-8 h-8 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <p class="font-semibold text-slate-900">Check-in</p>
+          <p class="text-xs text-slate-500">One-click confirm</p>
+        </div>
+        <svg class="w-8 h-8 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+        </svg>
+        <div class="flex flex-col items-center text-center">
+          <div class="w-16 h-16 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-2">
+            <svg class="w-8 h-8 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+            </svg>
+          </div>
+          <p class="font-semibold text-slate-900">Badge</p>
+          <p class="text-xs text-slate-500">Auto-prints</p>
+        </div>
+      </div>
+      <div class="mt-6 text-center">
+        <span class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-100 text-emerald-700 rounded-full font-medium">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+          80% reduction in manual work!
+        </span>
+      </div>
+    </div>
+
+    <!-- Pages List -->
+    <div class="mt-12 bg-white rounded-3xl p-8 shadow-sm border border-slate-100">
+      <h2 class="text-2xl font-bold text-slate-900 mb-6">Member Portal Pages</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="flex items-center gap-3 p-4 bg-slate-50 rounded-xl">
+          <div class="w-10 h-10 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-sm">1</div>
+          <div>
+            <p class="font-semibold text-slate-900">/login</p>
+            <p class="text-xs text-slate-500">OTP Login (Mobile/Email)</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 p-4 bg-slate-50 rounded-xl">
+          <div class="w-10 h-10 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-sm">2</div>
+          <div>
+            <p class="font-semibold text-slate-900">/member</p>
+            <p class="text-xs text-slate-500">Dashboard with quick actions</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 p-4 bg-slate-50 rounded-xl">
+          <div class="w-10 h-10 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-sm">3</div>
+          <div>
+            <p class="font-semibold text-slate-900">/member/badge</p>
+            <p class="text-xs text-slate-500">QR Badge with fullscreen</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 p-4 bg-slate-50 rounded-xl">
+          <div class="w-10 h-10 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-sm">4</div>
+          <div>
+            <p class="font-semibold text-slate-900">/member/certificates</p>
+            <p class="text-xs text-slate-500">Download, verify, LinkedIn share</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 p-4 bg-slate-50 rounded-xl">
+          <div class="w-10 h-10 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-sm">5</div>
+          <div>
+            <p class="font-semibold text-slate-900">/member/events</p>
+            <p class="text-xs text-slate-500">Past registrations & receipts</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 p-4 bg-slate-50 rounded-xl">
+          <div class="w-10 h-10 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-sm">6</div>
+          <div>
+            <p class="font-semibold text-slate-900">/member/profile</p>
+            <p class="text-xs text-slate-500">Edit contact & address</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-white py-8 mt-12">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <p class="text-slate-400">AMASI Event Management Platform</p>
+      <p class="text-sm text-slate-500 mt-2">Member Self-Service Portal - Reducing manual work by 80%</p>
+    </div>
+  </footer>
+
+</body>
+</html>
